@@ -10,16 +10,17 @@ material under the Apache License, Version 2.0.
 1. `upper-bound-lean/` — `sign-uncertainty-constant` (Apache-2.0)
    - Source: Tejasvi Singh Tomar, `sign-uncertainty-constant` (tag `v6`, commit
      `93c4969f2305882083fe0a75a1a289a7f5b73725`),
-     https://github.com/tejasvisinghtomar/sign-uncertainty-constant/tree/93c4969f2305882083fe0a75a1a289a7f5b73725
+     https://github.com/tejasvi/sign-uncertainty-constant/tree/93c4969f2305882083fe0a75a1a289a7f5b73725
    - License: Apache License, Version 2.0.
    - Scope: Self-dual Gaussian basis (`Defs`, `Gauss`, `Upper`, `Calc`, `Tail`),
      interval-arithmetic core (`IvalCore`, `Sound`, `SoundTrig`), and
      Taylor/Hermite/grid helpers (`TaylorN`, `TaylorK`, `Jets`, `PolySound`,
-     `Jet`, `Grid`, `Chk`, `Chk3`), modified by G. Du (2026) for Lean 4.36.0
-     `module` syntax and new packed-Nat Bluestein FFT / Kronecker certificate
-     parameters (see `THIRD_PARTY_NOTICES.md`).
+     `Jet`, `Grid`, `Chk`, `Chk3`).
+   - Modifications: Modified by G. Du (2026) for Lean 4.36.0 `module` syntax,
+     compiler-warning cleanliness, and integration with the packed-integer
+     certificate parameters (see `THIRD_PARTY_NOTICES.md`).
 
-2. `upper-bound-exact/BCK-degree-16384.json` — `[BCK2026]` (Apache-2.0)
+2. `upper-bound-exact/BCK-degree-16384.json` — `bck-sign-uncertainty-1d-lean4` (Apache-2.0)
    - Source: BCK Sign Uncertainty Lean 4 Project, "A Lean 4 upper bound for the
      one-dimensional sign uncertainty constant", version 1.0.0 (2026).
      DOI: 10.5281/zenodo.24581721
@@ -28,15 +29,15 @@ material under the Apache License, Version 2.0.
    - License: Apache License, Version 2.0 (see `THIRD_PARTY_LICENSES/APACHE-2.0-BCK2026.txt`).
    - Modification status: Redistributed unmodified, byte-for-byte identical to upstream v1.0.0.
    - Mathematical dependency: Positivity of the base polynomial P(t) >= 0 on [960, inf)
-     relies conditionally on the upstream Lean 4 tail proof inside
-     `NextProof.projected_rational_upper` of [BCK2026] (v1.0.0) for this SHA-256
-     pinned witness file.
+     in the archived `upper-bound-exact/` certificate relies conditionally on the
+     upstream Lean 4 tail proof inside `NextProof.projected_rational_upper` of
+     `Hallllllll/bck-sign-uncertainty-1d-lean4` (v1.0.0) for this SHA-256 pinned
+     witness file.
 
 3. `upper-bound-exact/` — Mathematical Methodology Credit (`[LaV2026]`)
    - Alexander LaVerdi, "Upper bound C_93 <= 60697561264267627/200000000000000000
      = 0.303487806321338135 via dyadic Laguerre perturbation" (2026),
      https://github.com/alexanderlvdi/verified-results/tree/fbfaaf3b7cd3bfb419db6e7885b531a00d528b8b/24-sign-uncertainty-c93.
    - Credited for introducing the low-degree dyadic even-Laguerre perturbation and
-     compact-zone Arb Taylor-shift verification framework built on [BCK2026].
-   - The unified verification script (`upper-bound-exact/verify_c93a.py`) was written
-     from scratch for this deliverable.
+     compact-zone Arb Taylor-shift verification framework built on `bck-sign-uncertainty-1d-lean4`.
+   - Verifier implementation (`upper-bound-exact/verify_c93a.py`) by G. Du.

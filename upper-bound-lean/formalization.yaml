@@ -7,13 +7,14 @@ project:
     Lean 4.36.0 + Mathlib v4.36.0 formalization proving that the one-dimensional
     squared positive sign uncertainty constant C_93a = A_+(1)^2
     (teorth/optimizationproblems constant 93a) satisfies
-    C_93a <= 758066089 / 2500000000 = 0.3032264356, via an explicit 5,405-pair self-dual
-    Gaussian combination with exact 48-bit dyadic rational coefficients arranged
-    in 12 uniform arithmetic progressions plus one wide tail pair (a = 1/1024,
-    s = 220). Positivity on [r, 224] (r = 27533 / 50000 = 0.55066) is verified
-    across 16,103 cells using packed-Nat Bluestein FFT and Kronecker Nat.mul
-    convolutions with 3-zone piecewise degree-14 Taylor bisection, while
-    [224, inf) is handled analytically via uniform tail dominance.
+    C_93a <= 758066089 / 2500000000 = 0.3032264356. The certificate contains
+    5,453 Gaussian-pair entries (5,405 with nonzero coefficients) with exact
+    48-bit dyadic rational coefficients occupying 12 uniform grids plus one
+    additional tail pair (a = 1/1024, s = 220). Positivity on [r, 224]
+    (r = 27533 / 50000 = 0.55066) is checked across 16,103 cells (7,909 in
+    zone A, 3,072 in zone B, 5,121 in zone C, and 1 entry cell) via Bluestein
+    chirp reduction with packed-integer convolution and 3-zone degree-14
+    Taylor bisection, while [224, inf) is proved analytically.
   authors:
     - "G. Du"
   license: "Apache-2.0"
@@ -30,32 +31,32 @@ classification:
     - "26D15"
 
 sources:
-  - title: "On an uncertainty principle for positive functions"
+  - title: "Principe d'Heisenberg et fonctions positives"
     authors:
       - "Jean Bourgain"
       - "Laurent Clozel"
       - "Jean-Pierre Kahane"
-    id: "https://doi.org/10.1093/imrn/rnq025"
+    id: "https://doi.org/10.5802/aif.2552"
     type: "paper"
-    location: "https://doi.org/10.1093/imrn/rnq025"
+    location: "https://doi.org/10.5802/aif.2552"
     relationship: "background"
     author_endorsement: "not-contacted"
     note: >-
-      Introduces the positive sign uncertainty principle and constant A_+(d).
+      Annales de l'Institut Fourier 60 (2010), 1215-1232. Introduces the
+      positive-sign uncertainty problem for the Fourier transform.
   - title: "sign-uncertainty-constant (v6)"
     authors:
       - "Tejasvi Singh Tomar"
-    id: "https://github.com/tejasvisinghtomar/sign-uncertainty-constant/tree/v6"
+    id: "https://github.com/tejasvi/sign-uncertainty-constant/tree/v6"
     type: "other"
-    location: "https://github.com/tejasvisinghtomar/sign-uncertainty-constant/tree/93c4969f2305882083fe0a75a1a289a7f5b73725"
+    location: "https://github.com/tejasvi/sign-uncertainty-constant/tree/93c4969f2305882083fe0a75a1a289a7f5b73725"
     relationship: "adapts"
     author_endorsement: "not-contacted"
     note: >-
       Apache-2.0. Supplies the self-dual Gaussian basis (Defs, Gauss, Upper,
       Calc, Tail), interval-arithmetic core (IvalCore, Sound, SoundTrig), and
-      Hermite-Gaussian Taylor helpers (TaylorN, TaylorK, Jets, Jet, PolySound).
-      The certificate verification engine is replaced by packed-Nat Bluestein
-      FFT and Kronecker Nat.mul convolution modules (Swar*).
+      Taylor/Hermite/grid helpers (TaylorN, TaylorK, Jets, Jet, PolySound,
+      Grid, Chk, Chk3).
   - title: "Optimization Problems: Constant 93a (Positive sign uncertainty constant in dimension 1)"
     contributors:
       - name: "Damek Davis"
@@ -76,9 +77,9 @@ related_formalizations:
   - id: "https://github.com/math-optimization-problems/c93a-sign-uncertainty-constant/tree/167ebe10e4"
     relationship: "supersedes"
     note: >-
-      Prior static verification release certifying C_93a <= 60695981701005691 / 200000000000000000*.
-      Replaced here by a full Lean 4.36.0 + Mathlib v4.36.0 machine-checked proof
-      at C_93a <= 758066089 / 2500000000 = 0.3032264356.
+      Earlier static verification commit in this repository's git history
+      certifying C_93a <= 60695981701005691 / 200000000000000000*
+      (archived in upper-bound-exact/), superseded by C_93a <= 758066089 / 2500000000.
 
 status:
   scope: >-
@@ -104,23 +105,22 @@ automation:
   methods:
     - method: "agent"
       prompting_notes: >-
-        Reuses the self-dual Gaussian and interval-arithmetic foundations from
-        Tomar's sign-uncertainty-constant v6 (Apache-2.0). The 5,405-pair
-        48-bit dyadic Gaussian certificate at r = 27533/50000 was computed and
-        LP-polished offline in Python and independently checked with 192-bit Arb
-        ball arithmetic. AI-assisted formalization and script generation were
-        used to author the packed-Nat Bluestein FFT / Kronecker convolution
-        modules (Swar*) and package metadata. All certificate inequalities are
-        verified inside the Lean 4.36.0 kernel via decide +kernel under standard
-        axioms only.
+        The 5,453-entry (5,405 nonzero) 48-bit dyadic Gaussian certificate at
+        r = 27533/50000 was computed and LP-polished offline in Python and
+        pre-checked with 192-bit Arb ball arithmetic (offline search and Arb
+        scripts are not distributed in this repository). AI-assisted
+        formalization and script generation were used to author the packed-integer
+        chirp/convolution modules (Swar*) and package metadata.
 
 fidelity:
   divergences: >-
-    None. Challenge.lean directly defines fourier1D, fourierRe, signRadius,
-    Admissible, and c93aConst using Mathlib Bochner integration and Real.sInf.
+    Challenge.lean defines fourier1D (kernel e^{-2 pi i x xi}), fourierRe
+    (real part of the Bochner Fourier transform), signRadius via Real.sInf,
+    Admissible, and c93aConst. In c93aConst, both f and fourierRe f are
+    explicitly required to be eventually nonnegative so that the radius sets
+    passed to Real.sInf are nonempty and cannot degenerate to the default value
+    of Real.sInf on the empty set.
 
 review:
   status: "unreviewed"
-  notes: >-
-    Machine-checked in Lean 4.36.0 under standard axioms only; no independent
-    human or third-party referee report accompanies this formalization.
+  notes: "No independent referee report is included."

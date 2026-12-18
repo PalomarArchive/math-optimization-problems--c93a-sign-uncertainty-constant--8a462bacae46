@@ -11,9 +11,11 @@ The self-dual Gaussian definitions and Fourier-invariance lemmas
 `PolySound.lean`, `SUCert/Jet.lean`, `SUCert/Grid.lean`, `SUCert/Chk.lean`, `SUCert/Chk3.lean`), and dyadic ball-arithmetic primitives
 (`SUCert/IvalCore.lean`, `SignUnc/Ival/Sound.lean`, `SoundTrig.lean`) are adapted
 from `sign-uncertainty-constant` (tag `v6`, commit
-`93c4969f2305882083fe0a75a1a289a7f5b73725`) by Tejasvi Singh Tomar, licensed
-under the Apache License, Version 2.0. Modified by G. Du (2026) for Lean 4.36.0
-`module` syntax and compiler-warning cleanliness.
+`93c4969f2305882083fe0a75a1a289a7f5b73725`,
+`https://github.com/tejasvi/sign-uncertainty-constant/tree/93c4969f2305882083fe0a75a1a289a7f5b73725`)
+by Tejasvi Singh Tomar, licensed under the Apache License, Version 2.0. Modified
+by G. Du (2026) for Lean 4.36.0 `module` syntax, compiler-warning cleanliness,
+and integration with the packed-integer certificate parameters.
 
 ## 2. `bck-sign-uncertainty-1d-lean4` (Apache-2.0, archived in `upper-bound-exact/`)
 
