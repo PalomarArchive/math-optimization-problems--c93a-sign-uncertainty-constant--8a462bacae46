@@ -44,6 +44,19 @@ sources:
     note: >-
       Annales de l'Institut Fourier 60 (2010), 1215-1232. Introduces the
       positive-sign uncertainty problem for the Fourier transform.
+  - title: "Hermite polynomials, linear flows on the torus, and an uncertainty principle for roots"
+    authors:
+      - "Felipe Gonçalves"
+      - "Diogo Oliveira e Silva"
+      - "Stefan Steinerberger"
+    id: "https://doi.org/10.1016/j.jmaa.2017.02.030"
+    type: "paper"
+    location: "https://doi.org/10.1016/j.jmaa.2017.02.030"
+    relationship: "background"
+    author_endorsement: "not-contacted"
+    note: >-
+      Journal of Mathematical Analysis and Applications 451 (2017), 678-711.
+      Studies the 1D sign uncertainty problem and explicit upper bounds.
   - title: "sign-uncertainty-constant (v6)"
     authors:
       - "Tejasvi Singh Tomar"
@@ -57,6 +70,41 @@ sources:
       Calc, Tail), interval-arithmetic core (IvalCore, Sound, SoundTrig), and
       Taylor/Hermite/grid helpers (TaylorN, TaylorK, Jets, Jet, PolySound,
       Grid, Chk, Chk3).
+  - title: "A Lean 4 upper bound for the one-dimensional sign uncertainty constant (v1.0.0)"
+    authors:
+      - "BCK Sign Uncertainty Lean 4 Project"
+    id: "doi:10.5281/zenodo.24581721"
+    type: "other"
+    location: "https://github.com/Hallllllll/bck-sign-uncertainty-1d-lean4/tree/v1.0.0"
+    relationship: "background"
+    author_endorsement: "not-contacted"
+    note: >-
+      Apache-2.0 Lean 4 formalization at C_93a <= 0.303490059... (referenced
+      only by the archived static certificate in ../upper-bound-exact/; not
+      imported by upper-bound-lean/).
+  - title: "Upper bound C_93 <= 60697561264267627/200000000000000000 = 0.303487806321338135 via dyadic Laguerre perturbation"
+    authors:
+      - "Alexander LaVerdi"
+    id: "https://github.com/alexanderlvdi/verified-results/tree/fbfaaf3b7cd3bfb419db6e7885b531a00d528b8b/24-sign-uncertainty-c93"
+    type: "other"
+    location: "https://github.com/alexanderlvdi/verified-results/tree/fbfaaf3b7cd3bfb419db6e7885b531a00d528b8b/24-sign-uncertainty-c93"
+    relationship: "background"
+    author_endorsement: "not-contacted"
+    note: >-
+      Prior starred upper bound ([LaV2026], starred '*' in teorth).
+  - title: "Archived static exact-rational + Arb certificate for C_93a (commit 167ebe10e4a89218fc0c6c87be806237e8753d5b)"
+    authors:
+      - "G. Du"
+    id: "https://github.com/math-optimization-problems/c93a-sign-uncertainty-constant/tree/167ebe10e4a89218fc0c6c87be806237e8753d5b"
+    type: "other"
+    location: "https://github.com/math-optimization-problems/c93a-sign-uncertainty-constant/tree/167ebe10e4a89218fc0c6c87be806237e8753d5b"
+    relationship: "background"
+    author_endorsement: "not-contacted"
+    note: >-
+      Earlier non-Lean static script certificate in this repository's git
+      history (archived in ../upper-bound-exact/) at C_93a <=
+      60695981701005691 / 200000000000000000 (starred '*' in teorth),
+      superseded by upper-bound-lean/.
   - title: "Optimization Problems: Constant 93a (Positive sign uncertainty constant in dimension 1)"
     contributors:
       - name: "Damek Davis"
@@ -72,14 +120,6 @@ sources:
     author_endorsement: "not-contacted"
     note: >-
       Public problem catalog tracking C_93a = A_+(1)^2.
-
-related_formalizations:
-  - id: "https://github.com/math-optimization-problems/c93a-sign-uncertainty-constant/tree/167ebe10e4"
-    relationship: "supersedes"
-    note: >-
-      Earlier static verification commit in this repository's git history
-      certifying C_93a <= 60695981701005691 / 200000000000000000*
-      (archived in upper-bound-exact/), superseded by C_93a <= 758066089 / 2500000000.
 
 status:
   scope: >-

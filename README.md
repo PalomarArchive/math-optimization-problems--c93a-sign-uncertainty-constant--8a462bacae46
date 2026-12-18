@@ -22,7 +22,7 @@ The certificate contains 5,453 Gaussian-pair entries (5,405 with nonzero coeffic
 | `<= 60695981701005691 / 200000000000000000 = 0.303479908505028455*` | Archived commit `167ebe10e4` (`upper-bound-exact/`) | Starred (`*`) | `2.534729e-4` |
 | `<= 758066089 / 2500000000 = 0.3032264356` | This work (`upper-bound-lean/`) | Unreviewed Lean 4.36.0 formalization | — |
 
-Entries marked `*` indicate minimal verification status in `teorth/optimizationproblems` (external script verification rather than a full proof-assistant formalization).
+Entries marked `*` indicate minimal verification status in `teorth/optimizationproblems` (external script verification rather than a full proof-assistant formalization). Both Tomar (`sign-uncertainty-constant` v6) and `Hallllllll/bck-sign-uncertainty-1d-lean4` (`v1.0.0`) are Lean 4 formalizations; the archived `PROOF.md` (lines 19–20) had informally kept `*` annotations from an earlier `teorth` catalog snapshot.
 
 ### Building `upper-bound-lean/`
 
@@ -41,7 +41,8 @@ The earlier certificate at commit `167ebe10e4a89218fc0c6c87be806237e8753d5b` (`C
 
 ### Errata for Archived `upper-bound-exact/` (`167ebe10e4`)
 
-The archived files are kept unchanged to preserve commit `167ebe10e4`; readers inspecting them should note two documentation discrepancies in the archived material:
+The archived files are kept unchanged to preserve commit `167ebe10e4`; readers inspecting them should note three documentation discrepancies in the archived material:
+- `PROOF.md` (line 19) writes `"squared radius 5509/10000"`, whereas `5509/10000` is the unsquared radius `r` (the squared radius is `(5509/10000)^2 = 30349081/100000000 = 0.30349081`).
 - `PROOF.md` (line 87) writes the working precision formula with a ceiling (`11,604` bits), whereas `upper-bound-exact/verify_c93a.py` uses `int(...) + 160` (`11,603` bits). The Arb ball-arithmetic enclosure still certifies positivity at 11,603 bits.
 - Comments in `upper-bound-exact/verify_c93a.py` and `PROOF.md` occasionally write `F(t)` where the evaluated quantity is the polynomial `Q(t)` in `F(x) = Q(2 pi x^2) exp(-pi x^2)` (with physical endpoint `r_1 = sqrt(t_1 / (2 pi))`). At `t_1`, `verify_c93a.py` computes an exact integer numerator over an explicit positive denominator `(2q)^N N!` (`Fraction`), and center Taylor coefficients are enclosed with Arb rather than computed in exact rational arithmetic.
 
