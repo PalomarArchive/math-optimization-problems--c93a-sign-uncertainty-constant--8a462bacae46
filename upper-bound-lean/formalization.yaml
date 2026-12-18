@@ -1,0 +1,126 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+version: "v0.4"
+
+project:
+  name: "Upper Bound on the 1D Positive Sign Uncertainty Constant (C_93a <= 758066089 / 2500000000)"
+  description: >-
+    Lean 4.36.0 + Mathlib v4.36.0 formalization proving that the one-dimensional
+    squared positive sign uncertainty constant C_93a = A_+(1)^2
+    (teorth/optimizationproblems constant 93a) satisfies
+    C_93a <= 758066089 / 2500000000 = 0.3032264356, via an explicit 5,405-pair self-dual
+    Gaussian combination with exact 48-bit dyadic rational coefficients arranged
+    in 12 uniform arithmetic progressions plus one wide tail pair (a = 1/1024,
+    s = 220). Positivity on [r, 224] (r = 27533 / 50000 = 0.55066) is verified
+    across 16,103 cells using packed-Nat Bluestein FFT and Kronecker Nat.mul
+    convolutions with 3-zone piecewise degree-14 Taylor bisection, while
+    [224, inf) is handled analytically via uniform tail dominance.
+  authors:
+    - "G. Du"
+  license: "Apache-2.0"
+  responsible_maintainers:
+    - "G. Du"
+
+classification:
+  arxiv:
+    - "math.CA"
+    - "math.OC"
+  msc2020:
+    - "42A38"
+    - "42A82"
+    - "26D15"
+
+sources:
+  - title: "On an uncertainty principle for positive functions"
+    authors:
+      - "Jean Bourgain"
+      - "Laurent Clozel"
+      - "Jean-Pierre Kahane"
+    id: "https://doi.org/10.1093/imrn/rnq025"
+    type: "paper"
+    location: "https://doi.org/10.1093/imrn/rnq025"
+    relationship: "background"
+    author_endorsement: "not-contacted"
+    note: >-
+      Introduces the positive sign uncertainty principle and constant A_+(d).
+  - title: "sign-uncertainty-constant (v6)"
+    authors:
+      - "Tejasvi Singh Tomar"
+    id: "https://github.com/tejasvisinghtomar/sign-uncertainty-constant/tree/v6"
+    type: "other"
+    location: "https://github.com/tejasvisinghtomar/sign-uncertainty-constant/tree/93c4969f2305882083fe0a75a1a289a7f5b73725"
+    relationship: "adapts"
+    author_endorsement: "not-contacted"
+    note: >-
+      Apache-2.0. Supplies the self-dual Gaussian basis (Defs, Gauss, Upper,
+      Calc, Tail), interval-arithmetic core (IvalCore, Sound, SoundTrig), and
+      Hermite-Gaussian Taylor helpers (TaylorN, TaylorK, Jets, Jet, PolySound).
+      The certificate verification engine is replaced by packed-Nat Bluestein
+      FFT and Kronecker Nat.mul convolution modules (Swar*).
+  - title: "Optimization Problems: Constant 93a (Positive sign uncertainty constant in dimension 1)"
+    contributors:
+      - name: "Damek Davis"
+        role: "maintainer"
+      - name: "Paata Ivanisvili"
+        role: "maintainer"
+      - name: "Terence Tao"
+        role: "maintainer"
+    id: "https://teorth.github.io/optimizationproblems/constants/93a.html"
+    type: "other"
+    location: "https://github.com/teorth/optimizationproblems/blob/main/constants/93a.md"
+    relationship: "background"
+    author_endorsement: "not-contacted"
+    note: >-
+      Public problem catalog tracking C_93a = A_+(1)^2.
+
+related_formalizations:
+  - id: "https://github.com/math-optimization-problems/c93a-sign-uncertainty-constant/tree/167ebe10e4"
+    relationship: "supersedes"
+    note: >-
+      Prior static verification release certifying C_93a <= 60695981701005691 / 200000000000000000*.
+      Replaced here by a full Lean 4.36.0 + Mathlib v4.36.0 machine-checked proof
+      at C_93a <= 758066089 / 2500000000 = 0.3032264356.
+
+status:
+  scope: >-
+    sorry_count covers Solution.lean and its import closure (389 modules);
+    the sole placeholder sorry is in Challenge.lean for Comparator checking.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms:
+    - "propext"
+    - "Quot.sound"
+    - "Classical.choice"
+  main_results:
+    - declaration: "SignUncertaintyC93aUB.c93a_upper_bound"
+      file: "Solution.lean"
+      sorry_count: 0
+      axioms:
+        - "propext"
+        - "Quot.sound"
+        - "Classical.choice"
+      comparator_config: "comparator.json"
+
+automation:
+  methods:
+    - method: "agent"
+      prompting_notes: >-
+        Reuses the self-dual Gaussian and interval-arithmetic foundations from
+        Tomar's sign-uncertainty-constant v6 (Apache-2.0). The 5,405-pair
+        48-bit dyadic Gaussian certificate at r = 27533/50000 was computed and
+        LP-polished offline in Python and independently checked with 192-bit Arb
+        ball arithmetic. AI-assisted formalization and script generation were
+        used to author the packed-Nat Bluestein FFT / Kronecker convolution
+        modules (Swar*) and package metadata. All certificate inequalities are
+        verified inside the Lean 4.36.0 kernel via decide +kernel under standard
+        axioms only.
+
+fidelity:
+  divergences: >-
+    None. Challenge.lean directly defines fourier1D, fourierRe, signRadius,
+    Admissible, and c93aConst using Mathlib Bochner integration and Real.sInf.
+
+review:
+  status: "unreviewed"
+  notes: >-
+    Machine-checked in Lean 4.36.0 under standard axioms only; no independent
+    human or third-party referee report accompanies this formalization.

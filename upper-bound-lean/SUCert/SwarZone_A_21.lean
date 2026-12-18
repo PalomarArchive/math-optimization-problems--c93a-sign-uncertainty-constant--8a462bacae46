@@ -1,0 +1,25 @@
+module
+
+public import SUCert.SwarChunk
+public import SUCert.SwarZone_A_21_b
+public import SUCert.SwarZone_A_21_f0
+public import SUCert.SwarZone_A_21_f1
+import SUCert.SwarZone_A_10_f1
+
+@[expose] public section
+
+noncomputable section
+
+namespace SignUnc.Swar
+
+def zone_A_21_fs : List (List (Nat × Nat) × List (Nat × Nat)) := [
+  ([(z_A_21_e6_p_0, z_A_21_e6_m_0), (z_A_21_e6_p_1, z_A_21_e6_m_1), (z_A_21_e6_p_2, z_A_21_e6_m_2), (z_A_21_e6_p_3, z_A_21_e6_m_3)], [(z_A_21_t6_p_0, z_A_21_t6_m_0), (z_A_21_t6_p_1, z_A_21_t6_m_1), (z_A_21_t6_p_2, z_A_21_t6_m_2), (z_A_21_t6_p_3, z_A_21_t6_m_3), (z_A_21_t6_p_4, z_A_21_t6_m_4), (z_A_21_t6_p_5, z_A_21_t6_m_5), (z_A_21_t6_p_6, z_A_21_t6_m_6), (z_A_21_t6_p_7, z_A_21_t6_m_7), (z_A_21_t6_p_8, z_A_21_t6_m_8), (z_A_21_t6_p_9, z_A_21_t6_m_9), (z_A_21_t6_p_10, z_A_21_t6_m_10), (z_A_21_t6_p_11, z_A_21_t6_m_11), (z_A_21_t6_p_12, z_A_21_t6_m_12), (z_A_21_t6_p_13, z_A_21_t6_m_13), (z_A_21_t6_p_14, z_A_21_t6_m_14)]),
+  ([(z_A_21_e7_p_0, z_A_21_e7_m_0), (z_A_21_e7_p_1, z_A_21_e7_m_1), (z_A_21_e7_p_2, z_A_21_e7_m_2), (z_A_21_e7_p_3, z_A_21_e7_m_3)], [(z_A_21_t7_p_0, z_A_21_t7_m_0), (z_A_21_t7_p_1, z_A_21_t7_m_1), (z_A_21_t7_p_2, z_A_21_t7_m_2), (z_A_21_t7_p_3, z_A_21_t7_m_3), (z_A_21_t7_p_4, z_A_21_t7_m_4), (z_A_21_t7_p_5, z_A_21_t7_m_5), (z_A_21_t7_p_6, z_A_21_t7_m_6), (z_A_21_t7_p_7, z_A_21_t7_m_7), (z_A_21_t7_p_8, z_A_21_t7_m_8)]),
+  ([(z_A_21_e8_p_0, z_A_21_e8_m_0), (z_A_21_e8_p_1, z_A_21_e8_m_1), (z_A_21_e8_p_2, z_A_21_e8_m_2), (z_A_21_e8_p_3, z_A_21_e8_m_3)], [(z_A_21_t8_p_0, z_A_21_t8_m_0), (z_A_21_t8_p_1, z_A_21_t8_m_1), (z_A_21_t8_p_2, z_A_21_t8_m_2), (z_A_21_t8_p_3, z_A_21_t8_m_3), (z_A_21_t8_p_4, z_A_21_t8_m_4), (z_A_21_t8_p_5, z_A_21_t8_m_5), (z_A_21_t8_p_6, z_A_21_t8_m_6)]),
+  ([(z_A_21_e9_p_0, z_A_21_e9_m_0), (z_A_21_e9_p_1, z_A_21_e9_m_1), (z_A_21_e9_p_2, z_A_21_e9_m_2), (z_A_21_e9_p_3, z_A_21_e9_m_3)], [(z_A_21_t9_p_0, z_A_21_t9_m_0), (z_A_21_t9_p_1, z_A_21_t9_m_1), (z_A_21_t9_p_2, z_A_21_t9_m_2), (z_A_21_t9_p_3, z_A_21_t9_m_3), (z_A_21_t9_p_4, z_A_21_t9_m_4), (z_A_21_t9_p_5, z_A_21_t9_m_5)]),
+  ([(z_A_21_e10_p_0, z_A_21_e10_m_0), (z_A_21_e10_p_1, z_A_21_e10_m_1), (z_A_21_e10_p_2, z_A_21_e10_m_2)], [(z_A_21_t10_p_0, z_A_21_t10_m_0), (z_A_21_t10_p_1, z_A_21_t10_m_1), (z_A_21_t10_p_2, z_A_21_t10_m_2), (z_A_21_t10_p_3, z_A_21_t10_m_3), (z_A_21_t10_p_4, z_A_21_t10_m_4)]),
+  ([(z_A_21_e11_p_0, z_A_21_e11_m_0), (z_A_21_e11_p_1, z_A_21_e11_m_1), (z_A_21_e11_p_2, z_A_21_e11_m_2)], [(z_A_21_t11_p_0, z_A_21_t11_m_0), (z_A_21_t11_p_1, z_A_21_t11_m_1), (z_A_21_t11_p_2, z_A_21_t11_m_2), (z_A_21_t11_p_3, z_A_21_t11_m_3)])
+]
+theorem zone_A_21_ok :
+    checkZoneShard 80 (laneMask 80) 52785111192957568179375764252433 8 256 zone_A_21_bs 0 zone_A_21_fs = true := by decide +kernel
+end SignUnc.Swar
