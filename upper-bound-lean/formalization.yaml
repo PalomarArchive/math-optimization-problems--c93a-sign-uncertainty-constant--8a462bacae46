@@ -152,6 +152,27 @@ automation:
         formalization and script generation were used to author the packed-integer
         chirp/convolution modules (Swar*) and package metadata.
 
+related_formalizations:
+  - id: "https://github.com/tejasvi/sign-uncertainty-constant/tree/93c4969f2305882083fe0a75a1a289a7f5b73725"
+    relationship: "adapts"
+    note: >-
+      Tejasvi Singh Tomar's Apache-2.0 Lean 4 formalization
+      (sign-uncertainty-constant v6, C_93a <= (5509/10000)^2 = 0.30349081).
+      upper-bound-lean/ adapts its self-dual Gaussian basis (Defs, Gauss,
+      Upper, Calc, Tail), dyadic interval-arithmetic core (IvalCore, Sound,
+      SoundTrig), and Taylor/Hermite/grid checker helpers (TaylorN, TaylorK,
+      Jets, Jet, PolySound, Grid, Chk, Chk3), updated for Lean 4.36.0 module
+      syntax and combined with a separate packed-integer certificate witness.
+  - id: "https://github.com/Hallllllll/bck-sign-uncertainty-1d-lean4/tree/v1.0.0"
+    relationship: "independent"
+    note: >-
+      BCK Sign Uncertainty Lean 4 Project v1.0.0 (doi:10.5281/zenodo.24581721,
+      Apache-2.0, C_93a <= 0.303490059...). Cited for comparison as an earlier
+      Lean 4 formalization of the same constant; no Lean code from
+      bck-sign-uncertainty-1d-lean4 is imported or adapted in upper-bound-lean/
+      (its JSON certificate is only retained unmodified in the archived
+      ../upper-bound-exact/ directory).
+
 fidelity:
   divergences: >-
     Challenge.lean defines fourier1D (kernel e^{-2 pi i x xi}), fourierRe
